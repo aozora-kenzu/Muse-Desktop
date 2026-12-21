@@ -1,0 +1,35 @@
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using MuseDesktop.App.Services;
+using MuseDesktop.Core.Paths;
+using MuseDesktop.Core.Services;
+
+namespace MuseDesktop.App;
+
+public partial class App : Application
+{
+    private AppShellCoordinator? _coordinator;
+
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            var paths = new PortablePaths();
+            paths.EnsureDirectories();
+
+            var settingsStore = new SettingsStore(paths);
+            var settings = settingsStore.LoadSettings();
+            var profileStore = new ProfileStore(paths);
+            var logHub = new LogHub(paths);
+            logHub.Info("Muse Desktop starting in portable multi-account mode (WebView2).");
+
+            _coordinator = new AppShellCoordinator(desktop, paths, settingsStore, profileStore, settings, logHub);
+            _coordinator.Start(Program.InitialLaunchRequest);
+        }
+
+        base.OnFrameworkInitializationCompleted();
+    }
+}

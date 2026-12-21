@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MuseDesktop.Core/MuseDesktop.Core.csproj" />
+    <Project Path="src/MuseDesktop.App/MuseDesktop.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MuseDesktop.Core.Tests/MuseDesktop.Core.Tests.csproj" />
+  </Folder>
+</Solution>

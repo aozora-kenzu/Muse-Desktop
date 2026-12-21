@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Authors>Aozora Kenzu</Authors>
+    <Company>AKZ Team</Company>
+    <Product>Muse Desktop</Product>
+    <Copyright>Copyright (c) 2026 Aozora Kenzu / AKZ Team</Copyright>
+    <PackageProjectUrl>https://github.com/aozora-kenzu/Muse-Desktop</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/aozora-kenzu/Muse-Desktop</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Description>Core portable paths, settings, service policy, download sanitizer, logging, and SHA-256 updater for Muse Desktop.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MuseDesktop.Core.Tests" />
+  </ItemGroup>
+
+</Project>
